@@ -46,3 +46,28 @@ TEST(SortingTest, LinearSearchFindsTheFirstMatchAndCounts) {
 }
 
 // ---- yours: add two more here (Task 7) ------------------------------------
+TEST(SortingTest, InsertionSortHandlesEmptyArray) {
+    ScoreEntry data[1] = {entry("alice", 10)};
+    long comparisons = 0;
+
+    insertion_sort(data, 0, score_descending, comparisons);
+
+    EXPECT_EQ(comparisons, 0);
+    EXPECT_EQ(data[0].score, 10);
+}
+
+TEST(SortingTest, SelectionSortHandlesDuplicateScores) {
+    ScoreEntry data[5] = {
+        entry("a", 50), entry("b", 90), entry("c", 50),
+        entry("d", 70), entry("e", 90)
+    };
+    long comparisons = 0;
+
+    selection_sort(data, 5, score_descending, comparisons);
+
+    EXPECT_TRUE(is_sorted_by_score(data, 5));
+    EXPECT_EQ(data[0].score, 90);
+    EXPECT_EQ(data[1].score, 90);
+    EXPECT_EQ(data[4].score, 50);
+    EXPECT_EQ(comparisons, 10);
+}
